@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { ArrowRight, Mail, Github, Linkedin, MapPin } from 'lucide-react';
+import { InlineStyles } from '@/components/inline-styles';
 
 const roles = [
   'Full-Stack Developer',
@@ -27,64 +28,54 @@ const socials = [
 ];
 
 const styles = `
-  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap');
-
   .hx {
-    --bg: #080c14;
-    --surface: rgba(255,255,255,0.035);
-    --border: rgba(255,255,255,0.08);
-    --border-hover: rgba(96,165,250,0.4);
-    --accent: #3b82f6;
-    --accent-2: #06b6d4;
-    --text: #f1f5f9;
-    --text-2: #94a3b8;
-    --text-3: #64748b;
-    --ease: 0.28s cubic-bezier(0.4,0,0.2,1);
     position: relative;
     min-height: 100svh;
     display: flex;
     align-items: center;
-    background: var(--bg);
+    background: var(--p-bg);
     overflow: hidden;
-    font-family: 'DM Sans', ui-sans-serif, sans-serif;
-    color: var(--text);
+    font-family: var(--font-body);
+    color: var(--p-text);
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 
-  /* Background layers */
   .hx::before {
     content: '';
     position: absolute; inset: 0;
     background:
-      radial-gradient(ellipse 70% 60% at 70% 40%, rgba(59,130,246,0.09) 0%, transparent 70%),
-      radial-gradient(ellipse 50% 40% at 15% 85%, rgba(6,182,212,0.06) 0%, transparent 60%);
+      radial-gradient(ellipse 70% 60% at 70% 40%, var(--p-orb-1) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 15% 85%, var(--p-orb-2) 0%, transparent 60%);
     pointer-events: none;
   }
+
   .hx-grid {
     position: absolute; inset: 0;
     background-image:
-      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      linear-gradient(var(--p-grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--p-grid-line) 1px, transparent 1px);
     background-size: 72px 72px;
     mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 75%);
     -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 75%);
     pointer-events: none;
   }
+
   .hx-orb {
     position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none;
     animation: hxDrift var(--dur, 18s) ease-in-out infinite alternate;
   }
   .hx-orb-1 { width: 420px; height: 420px; top: -10%; right: -5%; --dur: 20s;
-    background: radial-gradient(circle, rgba(59,130,246,0.14) 0%, transparent 70%); }
+    background: radial-gradient(circle, var(--p-orb-1) 0%, transparent 70%); }
   .hx-orb-2 { width: 320px; height: 320px; bottom: 5%; left: -8%; --dur: 15s; animation-delay: -7s;
-    background: radial-gradient(circle, rgba(6,182,212,0.09) 0%, transparent 70%); }
+    background: radial-gradient(circle, var(--p-orb-2) 0%, transparent 70%); }
   .hx-orb-3 { width: 220px; height: 220px; top: 45%; left: 40%; --dur: 12s; animation-delay: -4s;
-    background: radial-gradient(circle, rgba(139,92,246,0.07) 0%, transparent 70%); }
+    background: radial-gradient(circle, var(--p-orb-3) 0%, transparent 70%); }
+
   @keyframes hxDrift {
     from { transform: translate(0,0) scale(1); }
     to   { transform: translate(30px,-20px) scale(1.08); }
   }
 
-  /* Layout */
   .hx-container {
     position: relative; z-index: 1; width: 100%; max-width: 1160px;
     margin: 0 auto; padding: 6rem 1.5rem 4rem;
@@ -101,60 +92,59 @@ const styles = `
   @media (min-width: 1024px) { .hx-text { text-align: left; order: 1; } }
   @keyframes hxUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 
-  /* Availability pill */
   .hx-avail {
     display: inline-flex; align-items: center; gap: 0.55rem;
     font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em;
-    color: #86efac; background: rgba(74,222,128,0.08);
-    border: 1px solid rgba(74,222,128,0.22);
+    color: var(--p-green); background: color-mix(in srgb, var(--p-green) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--p-green) 24%, transparent);
     padding: 0.4rem 0.95rem; border-radius: 9999px; margin-bottom: 1.5rem;
   }
   .hx-avail-dot {
-    width: 7px; height: 7px; border-radius: 50%; background: #4ade80;
-    box-shadow: 0 0 0 0 rgba(74,222,128,0.6); animation: hxPing 2s ease-out infinite;
+    width: 7px; height: 7px; border-radius: 50%; background: var(--p-green);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--p-green) 55%, transparent);
+    animation: hxPing 2s ease-out infinite;
   }
   @keyframes hxPing {
-    0% { box-shadow: 0 0 0 0 rgba(74,222,128,0.55); }
-    100% { box-shadow: 0 0 0 9px rgba(74,222,128,0); }
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--p-green) 55%, transparent); }
+    100% { box-shadow: 0 0 0 9px transparent; }
   }
 
-  .hx-hello { font-size: 1rem; color: var(--text-2); margin-bottom: 0.4rem; font-weight: 500; }
+  .hx-hello { font-size: 1rem; color: var(--p-muted); margin-bottom: 0.4rem; font-weight: 500; }
 
   .hx-name {
     font-size: clamp(2.6rem, 7vw, 4.6rem); font-weight: 700; line-height: 1.04;
     letter-spacing: -0.035em; margin: 0 0 0.9rem;
-    background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 45%, #3b82f6 100%);
+    background: var(--p-name-grad);
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   }
 
   .hx-role-line {
-    font-size: clamp(1.1rem, 2.4vw, 1.5rem); font-weight: 500; color: var(--text-2);
+    font-size: clamp(1.1rem, 2.4vw, 1.5rem); font-weight: 500; color: var(--p-muted);
     margin-bottom: 1.25rem; min-height: 2rem; display: flex; align-items: center;
     justify-content: center; gap: 0.5rem;
   }
   @media (min-width: 1024px) { .hx-role-line { justify-content: flex-start; } }
   .hx-role {
-    color: #60a5fa; display: inline-block;
+    color: var(--p-accent-bright); display: inline-block;
     animation: hxRole 0.5s cubic-bezier(0.22,1,0.36,1) both;
   }
   @keyframes hxRole { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   .hx-caret {
-    width: 2px; height: 1.2em; background: var(--accent); animation: hxBlink 1s steps(1) infinite;
+    width: 2px; height: 1.2em; background: var(--p-accent); animation: hxBlink 1s steps(1) infinite;
   }
   @keyframes hxBlink { 50% { opacity: 0; } }
 
   .hx-sub {
-    font-size: clamp(0.95rem, 1.5vw, 1.05rem); line-height: 1.8; color: var(--text-2);
+    font-size: clamp(0.95rem, 1.5vw, 1.05rem); line-height: 1.8; color: var(--p-muted);
     max-width: 54ch; margin: 0 auto 1.75rem;
   }
   @media (min-width: 1024px) { .hx-sub { margin-left: 0; } }
 
   .hx-loc {
     display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem;
-    color: var(--text-3); margin-bottom: 1.75rem;
+    color: var(--p-dim); margin-bottom: 1.75rem;
   }
 
-  /* Buttons */
   .hx-cta { display: flex; flex-direction: column; gap: 0.875rem; margin-bottom: 2rem; }
   @media (min-width: 480px) { .hx-cta { flex-direction: row; flex-wrap: wrap; justify-content: center; } }
   @media (min-width: 1024px) { .hx-cta { justify-content: flex-start; } }
@@ -164,54 +154,59 @@ const styles = `
     font-family: inherit; font-size: 0.9rem; font-weight: 600; padding: 0.85rem 1.85rem;
     border-radius: 9999px; border: 1px solid transparent; text-decoration: none;
     white-space: nowrap; position: relative; overflow: hidden;
-    transition: transform var(--ease), box-shadow var(--ease), background var(--ease),
-                border-color var(--ease), color var(--ease);
+    transition: transform var(--p-ease), box-shadow var(--p-ease), background var(--p-ease),
+                border-color var(--p-ease), color var(--p-ease);
   }
   .hx-btn:active { transform: scale(0.97); }
-  .hx-btn:focus-visible { outline: 2px solid #60a5fa; outline-offset: 3px; }
-  .hx-btn svg { transition: transform var(--ease); }
+  .hx-btn:focus-visible { outline: 2px solid var(--p-accent-bright); outline-offset: 3px; }
+  .hx-btn svg { transition: transform var(--p-ease); }
   .hx-btn:hover svg.hx-arrow { transform: translateX(4px); }
 
-  .hx-btn-primary { background: linear-gradient(135deg, var(--accent), #2563eb); color: #fff; }
+  .hx-btn-primary { background: linear-gradient(135deg, var(--p-accent), #1d4ed8); color: #fff; }
   .hx-btn-primary::after {
     content: ''; position: absolute; inset: 0;
     background: linear-gradient(135deg, rgba(255,255,255,0.18), transparent 60%);
-    opacity: 0; transition: opacity var(--ease);
+    opacity: 0; transition: opacity var(--p-ease);
   }
-  .hx-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(59,130,246,0.42); }
+  .hx-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px color-mix(in srgb, var(--p-accent) 42%, transparent);
+  }
   .hx-btn-primary:hover::after { opacity: 1; }
 
   .hx-btn-outline {
-    background: var(--surface); color: var(--text); border-color: var(--border);
+    background: var(--p-surface); color: var(--p-text); border-color: var(--p-border);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   }
   .hx-btn-outline:hover {
-    transform: translateY(-2px); border-color: var(--border-hover);
-    background: rgba(255,255,255,0.07); box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    transform: translateY(-2px); border-color: var(--p-border-hover);
+    background: var(--p-surface-strong); box-shadow: var(--p-shadow);
   }
 
-  /* Social + stats row */
   .hx-foot {
     display: flex; flex-direction: column; gap: 1.75rem; align-items: center;
-    padding-top: 1.75rem; border-top: 1px solid var(--border);
+    padding-top: 1.75rem; border-top: 1px solid var(--p-border);
   }
   @media (min-width: 640px) { .hx-foot { flex-direction: row; justify-content: space-between; } }
 
   .hx-socials { display: flex; gap: 0.6rem; }
   .hx-social {
     width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center;
-    justify-content: center; color: var(--text-2); background: var(--surface);
-    border: 1px solid var(--border); transition: all var(--ease);
+    justify-content: center; color: var(--p-muted); background: var(--p-surface);
+    border: 1px solid var(--p-border); transition: all var(--p-ease);
   }
-  .hx-social:hover { color: #fff; border-color: var(--border-hover); transform: translateY(-3px);
-    background: rgba(59,130,246,0.15); box-shadow: 0 8px 20px rgba(59,130,246,0.25); }
-  .hx-social:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+  .hx-social:hover {
+    color: var(--p-text); border-color: var(--p-border-hover); transform: translateY(-3px);
+    background: color-mix(in srgb, var(--p-accent) 14%, transparent);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--p-accent) 22%, transparent);
+  }
+  .hx-social:focus-visible { outline: 2px solid var(--p-accent-bright); outline-offset: 2px; }
 
-  .hx-stats { display: flex; gap: 2rem; }
-  .hx-stat-value { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); line-height: 1; }
-  .hx-stat-label { font-size: 0.72rem; color: var(--text-3); margin-top: 0.35rem; }
+  .hx-stats { display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; }
+  @media (min-width: 1024px) { .hx-stats { justify-content: flex-start; } }
+  .hx-stat-value { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; color: var(--p-text); line-height: 1; }
+  .hx-stat-label { font-size: 0.72rem; color: var(--p-dim); margin-top: 0.35rem; }
 
-  /* Image */
   .hx-image-col {
     flex-shrink: 0; order: 1; display: flex; justify-content: center; position: relative;
     animation: hxUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.15s both;
@@ -225,21 +220,21 @@ const styles = `
   @keyframes hxFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
   .hx-frame::before {
     content: ''; position: absolute; inset: -2px; border-radius: 34px; z-index: -1;
-    background: linear-gradient(135deg, rgba(59,130,246,0.6), rgba(6,182,212,0.35), transparent 65%);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--p-accent) 60%, transparent), color-mix(in srgb, var(--p-accent-2) 35%, transparent), transparent 65%);
   }
   .hx-frame::after {
     content: ''; position: absolute; inset: 0; border-radius: 32px; z-index: 2; pointer-events: none;
-    box-shadow: 0 0 0 1px rgba(255,255,255,0.07) inset, 0 36px 70px rgba(0,0,0,0.55);
+    box-shadow: 0 0 0 1px var(--p-border) inset, var(--p-shadow);
   }
   .hx-frame img { border-radius: 32px; object-fit: cover; transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); }
   .hx-frame:hover img { transform: scale(1.04); }
 
   .hx-chip {
     position: absolute; z-index: 3; display: flex; align-items: center; gap: 0.5rem;
-    font-size: 0.72rem; font-weight: 600; color: var(--text);
-    background: rgba(8,12,20,0.78); border: 1px solid var(--border);
+    font-size: 0.72rem; font-weight: 600; color: var(--p-text);
+    background: var(--p-chip-bg); border: 1px solid var(--p-border);
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    padding: 0.5rem 0.85rem; border-radius: 0.9rem; box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    padding: 0.5rem 0.85rem; border-radius: 0.9rem; box-shadow: var(--p-shadow);
     animation: hxFloat 5s ease-in-out infinite;
   }
   .hx-chip-1 { bottom: -14px; left: -18px; animation-delay: -1s; }
@@ -269,7 +264,7 @@ export function HeroSectionSimple() {
 
   return (
     <section className="hx">
-      <style>{styles}</style>
+      <InlineStyles css={styles} />
 
       <div className="hx-grid" />
       <div className="hx-orb hx-orb-1" />
@@ -278,11 +273,10 @@ export function HeroSectionSimple() {
 
       <div className="hx-container">
         <div className="hx-inner">
-          {/* Text */}
           <div className="hx-text">
             <span className="hx-avail">
               <span className="hx-avail-dot" />
-              Open to full-time roles &amp; freelance projects
+              Accepting 2 new client projects this month
             </span>
 
             <p className="hx-hello">Hi, I&apos;m</p>
@@ -296,21 +290,20 @@ export function HeroSectionSimple() {
             </div>
 
             <p className="hx-sub">
-              I turn ideas into fast, reliable web applications, from the database and API to the
-              interface people actually enjoy using. Clean code, clear communication, and results
-              you can measure.
+              I help businesses launch websites and web systems that look sharp, load fast, and
+              convert visitors into customers — with clear communication from kickoff to launch.
             </p>
 
             <div className="hx-loc">
-              <MapPin size={14} /> Kampala, Uganda · Available for remote work worldwide
+              <MapPin size={14} /> Kampala, Uganda · Remote work worldwide
             </div>
 
             <div className="hx-cta">
-              <a href="#projects" className="hx-btn hx-btn-primary">
-                View My Work <ArrowRight size={16} className="hx-arrow" />
+              <a href="#contact" className="hx-btn hx-btn-primary">
+                Start a Project <ArrowRight size={16} className="hx-arrow" />
               </a>
-              <a href="#contact" className="hx-btn hx-btn-outline">
-                <Mail size={16} /> Let&apos;s Talk
+              <a href="#projects" className="hx-btn hx-btn-outline">
+                See Live Work
               </a>
             </div>
 
@@ -343,7 +336,6 @@ export function HeroSectionSimple() {
             </div>
           </div>
 
-          {/* Image */}
           <div className="hx-image-col">
             <div className="hx-frame">
               <Image

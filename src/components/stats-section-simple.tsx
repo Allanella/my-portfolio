@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Code, Users, Clock, Award, TrendingUp, Target } from 'lucide-react';
+import { InlineStyles } from '@/components/inline-styles';
 
 const stats = [
   {
@@ -10,7 +11,7 @@ const stats = [
     label: 'Projects Delivered',
     icon: Code,
     suffix: '+',
-    description: 'Successfully completed web applications'
+    description: 'Successfully completed web applications',
   },
   {
     id: 2,
@@ -18,7 +19,7 @@ const stats = [
     label: 'Happy Clients',
     icon: Users,
     suffix: '+',
-    description: 'Satisfied customers worldwide'
+    description: 'Satisfied customers worldwide',
   },
   {
     id: 3,
@@ -26,7 +27,7 @@ const stats = [
     label: 'Years Experience',
     icon: Clock,
     suffix: '+',
-    description: 'Professional development experience'
+    description: 'Professional development experience',
   },
   {
     id: 4,
@@ -34,7 +35,7 @@ const stats = [
     label: 'Technologies',
     icon: Award,
     suffix: '+',
-    description: 'Frameworks and languages mastered'
+    description: 'Frameworks and languages mastered',
   },
   {
     id: 5,
@@ -42,7 +43,7 @@ const stats = [
     label: 'Client Satisfaction',
     icon: TrendingUp,
     suffix: '%',
-    description: 'Repeat business and referrals'
+    description: 'Repeat business and referrals',
   },
   {
     id: 6,
@@ -50,122 +51,192 @@ const stats = [
     label: 'Hour Response',
     icon: Target,
     suffix: 'h',
-    description: 'Average response time to inquiries'
-  }
+    description: 'Average response time to inquiries',
+  },
 ];
 
-export function StatsSectionSimple() {
-  const [mounted, setMounted] = useState(false);
-  const [visibleStats, setVisibleStats] = useState<number[]>([]);
+const styles = `
+  .st-grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) { .st-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .st-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .st-card {
+    text-align: center;
+    padding: 1.85rem 1.4rem;
+  }
+
+  .st-icon {
+    width: 56px; height: 56px; margin: 0 auto 1rem;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: color-mix(in srgb, var(--p-accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--p-accent) 22%, transparent);
+    color: var(--p-accent);
+    transition: transform var(--p-ease), background var(--p-ease);
+  }
+  .st-card:hover .st-icon {
+    transform: scale(1.08);
+    background: color-mix(in srgb, var(--p-accent) 18%, transparent);
+  }
+
+  .st-value {
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--p-accent);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .st-label {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--p-text);
+    margin-bottom: 0.45rem;
+  }
+
+  .st-desc {
+    font-size: 0.85rem;
+    color: var(--p-muted);
+    line-height: 1.6;
+  }
+
+  .st-banner {
+    margin-top: 2.75rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .st-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--p-accent);
+    background: color-mix(in srgb, var(--p-accent) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--p-accent) 25%, transparent);
+    padding: 0.7rem 1.35rem;
+    border-radius: 9999px;
+  }
+
+  .st-pill-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--p-green);
+    box-shadow: 0 0 8px var(--p-green);
+    animation: psPulse 2s ease-in-out infinite;
+  }
+`;
+
+function AnimatedCounter({
+  value,
+  suffix = '',
+  active,
+}: {
+  value: number;
+  suffix?: string;
+  active: boolean;
+}) {
+  const [count, setCount] = useState(0);
 
   useEffect(() => {
-    setMounted(true);
-    
-    const handleScroll = () => {
-      const statsSection = document.getElementById('stats');
-      if (statsSection) {
-        const rect = statsSection.getBoundingClientRect();
-        const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
-        
-        if (isVisible && visibleStats.length === 0) {
-          // Animate stats appearing one by one
-          stats.forEach((_, index) => {
-            setTimeout(() => {
-              setVisibleStats(prev => [...prev, index]);
-            }, index * 200);
-          });
-        }
-      }
+    if (!active) return;
+    const duration = 1600;
+    const start = performance.now();
+    let frame = 0;
+
+    const tick = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 4);
+      setCount(Math.floor(eased * value));
+      if (progress < 1) frame = requestAnimationFrame(tick);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Check on mount
-    
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [visibleStats.length]);
-
-  const AnimatedCounter = ({ value, suffix = '', duration = 2000 }: { value: number; suffix?: string; duration?: number }) => {
-    const [count, setCount] = useState(0);
-    const [isAnimating, setIsAnimating] = useState(false);
-
-    useEffect(() => {
-      if (isAnimating) {
-        const startTime = Date.now();
-        const endTime = startTime + duration;
-
-        const animate = () => {
-          const now = Date.now();
-          const progress = Math.min((now - startTime) / duration, 1);
-          const easeOutQuart = 1 - Math.pow(1 - progress, 4);
-          setCount(Math.floor(easeOutQuart * value));
-
-          if (now < endTime) {
-            requestAnimationFrame(animate);
-          }
-        };
-
-        requestAnimationFrame(animate);
-      }
-    }, [isAnimating, value, duration]);
-
-    useEffect(() => {
-      setIsAnimating(true);
-    }, []);
-
-    return (
-      <span>
-        {count}{suffix}
-      </span>
-    );
-  };
-
-  if (!mounted) return null;
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [active, value]);
 
   return (
-    <section id="stats" className="section-enhanced">
-      <div className="container-enhanced">
-        <div className="text-center mb-16">
-          <h2 className="heading-enhanced mb-4">Proven Results & Impact</h2>
-          <p className="subheading-enhanced">
-            Numbers that speak to my commitment to excellence and client success
+    <span>
+      {count}
+      {suffix}
+    </span>
+  );
+}
+
+export function StatsSectionSimple() {
+  const [active, setActive] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setActive(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section id="stats" className="ps-section" ref={sectionRef}>
+      <InlineStyles css={styles} />
+      <div className="ps-grid-bg" />
+      <div
+        className="ps-orb"
+        style={{
+          width: 360,
+          height: 360,
+          background: 'radial-gradient(circle, var(--p-orb-2) 0%, transparent 70%)',
+          top: '10%',
+          left: '-6%',
+        }}
+      />
+
+      <div className="ps-container">
+        <div className="ps-header ps-fade-up">
+          <span className="ps-eyebrow">Impact</span>
+          <h2 className="ps-heading">Trusted by Growing Teams</h2>
+          <p className="ps-subheading">
+            Delivery records clients care about — speed, reliability, and results after launch
           </p>
         </div>
 
-        <div className="grid-enhanced-3">
+        <div className="st-grid">
           {stats.map((stat, index) => (
             <div
               key={stat.id}
-              className={`card-enhanced text-center group animate-slide-up ${
-                visibleStats.includes(index) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-              } transition-all duration-700`}
-              style={{ animationDelay: `${index * 0.1}s` }}
+              className="ps-card st-card ps-fade-up"
+              style={{ animationDelay: `${index * 0.08}s` }}
             >
-              <div className="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-500/30 transition-all duration-300 group-hover:scale-110">
-                <stat.icon className="w-8 h-8 text-blue-400" />
+              <div className="st-icon">
+                <stat.icon size={26} />
               </div>
-
-              <div className="mb-2">
-                <div className="text-4xl font-bold text-blue-400 mb-1">
-                  {visibleStats.includes(index) ? (
-                    <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-                  ) : (
-                    <span>0{stat.suffix}</span>
-                  )}
-                </div>
-                <h3 className="text-xl font-bold text-white mb-2">{stat.label}</h3>
+              <div className="st-value">
+                <AnimatedCounter value={stat.value} suffix={stat.suffix} active={active} />
               </div>
-
-              <p className="text-gray-400 text-sm leading-relaxed">
-                {stat.description}
-              </p>
+              <h3 className="st-label">{stat.label}</h3>
+              <p className="st-desc">{stat.description}</p>
             </div>
           ))}
         </div>
 
-        <div className="text-center mt-12">
-          <div className="inline-flex items-center gap-4 bg-blue-500/10 px-6 py-3 rounded-full border border-blue-500/30">
-            <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-            <span className="text-blue-300 font-medium">Available for new projects</span>
+        <div className="st-banner">
+          <div className="st-pill">
+            <span className="st-pill-dot" />
+            Available for new projects
           </div>
         </div>
       </div>

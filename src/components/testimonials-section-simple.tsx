@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Star, Quote } from 'lucide-react';
+import { InlineStyles } from '@/components/inline-styles';
 
 const testimonials = [
   {
@@ -47,60 +48,51 @@ export function TestimonialsSectionSimple() {
 
   return (
     <>
-      <style>{`
-        /* ── Tokens (shared with hero) ── */
-        :root {
-          --t-bg: #080c14;
-          --t-surface: rgba(255,255,255,0.035);
-          --t-border: rgba(255,255,255,0.07);
-          --t-border-hover: rgba(96,165,250,0.3);
-          --t-accent: #3b82f6;
-          --t-accent2: #06b6d4;
-          --t-text: #f1f5f9;
-          --t-muted: #94a3b8;
-          --t-dim: #64748b;
-          --t-radius: 1.25rem;
-          --t-pill: 9999px;
-          --t-ease: 0.28s cubic-bezier(0.4,0,0.2,1);
-          --font-body: 'DM Sans', ui-sans-serif, sans-serif;
-        }
-
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
-
-        /* ── Section ── */
+      <InlineStyles css={`
         .t-section {
+          --t-bg: var(--p-bg);
+          --t-surface: var(--p-surface);
+          --t-border: var(--p-border);
+          --t-border-hover: var(--p-border-hover);
+          --t-accent: var(--p-accent);
+          --t-accent2: var(--p-accent-2);
+          --t-text: var(--p-text);
+          --t-muted: var(--p-muted);
+          --t-dim: var(--p-dim);
+          --t-radius: var(--p-radius);
+          --t-pill: var(--p-pill);
+          --t-ease: var(--p-ease);
           position: relative;
           background: var(--t-bg);
           padding: clamp(5rem, 10vw, 8rem) 1.5rem;
           overflow: hidden;
           font-family: var(--font-body);
+          transition: background-color 0.35s ease, color 0.35s ease;
         }
 
-        /* Noise grain */
         .t-section::before {
           content: '';
           position: absolute;
           inset: 0;
-          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
           background-size: 180px;
+          opacity: var(--p-noise-opacity);
           pointer-events: none;
           z-index: 0;
         }
 
-        /* Grid overlay */
         .t-grid {
           position: absolute;
           inset: 0;
           background-image:
-            linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+            linear-gradient(var(--p-grid-line) 1px, transparent 1px),
+            linear-gradient(90deg, var(--p-grid-line) 1px, transparent 1px);
           background-size: 72px 72px;
           mask-image: radial-gradient(ellipse 90% 80% at 50% 50%, black 10%, transparent 80%);
           pointer-events: none;
           z-index: 0;
         }
 
-        /* Orbs */
         .t-orb {
           position: absolute;
           border-radius: 50%;
@@ -111,14 +103,14 @@ export function TestimonialsSectionSimple() {
 
         .t-orb-1 {
           width: 500px; height: 500px;
-          background: radial-gradient(circle, rgba(59,130,246,0.07) 0%, transparent 70%);
+          background: radial-gradient(circle, var(--p-orb-1) 0%, transparent 70%);
           top: -15%; left: -10%;
           animation: tOrbDrift 22s ease-in-out infinite alternate;
         }
 
         .t-orb-2 {
           width: 350px; height: 350px;
-          background: radial-gradient(circle, rgba(6,182,212,0.06) 0%, transparent 70%);
+          background: radial-gradient(circle, var(--p-orb-2) 0%, transparent 70%);
           bottom: -10%; right: -5%;
           animation: tOrbDrift 16s ease-in-out infinite alternate-reverse;
         }
@@ -178,7 +170,7 @@ export function TestimonialsSectionSimple() {
           font-weight: 700;
           letter-spacing: -0.03em;
           line-height: 1.1;
-          background: linear-gradient(135deg, #f1f5f9 0%, #94a3b8 55%, #3b82f6 100%);
+          background: var(--p-heading-grad);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
@@ -243,8 +235,8 @@ export function TestimonialsSectionSimple() {
         .t-card.is-active {
           transform: translateY(-5px);
           border-color: var(--t-border-hover);
-          background: rgba(255,255,255,0.055);
-          box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 0 1px rgba(59,130,246,0.12);
+          background: var(--p-surface-strong);
+          box-shadow: var(--p-shadow-hover);
         }
 
         .t-card:hover::before,
@@ -446,7 +438,7 @@ export function TestimonialsSectionSimple() {
 
         .t-cta-btn:hover::after { opacity: 1; }
         .t-cta-btn:active { transform: scale(0.97); }
-      `}</style>
+      `} />
 
       <section id="testimonials" className="t-section">
         <div className="t-grid" />

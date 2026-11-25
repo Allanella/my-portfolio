@@ -1,50 +1,44 @@
 'use client';
 
 import { Github, Linkedin, Mail, Phone, MapPin, ArrowUp } from 'lucide-react';
+import { InlineStyles } from '@/components/inline-styles';
 
 export function FooterSimple() {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   return (
     <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
-
-        :root {
-          --f-bg: #06090f;
-          --f-surface: rgba(255,255,255,0.032);
-          --f-border: rgba(255,255,255,0.07);
-          --f-accent: #3b82f6;
-          --f-accent2: #06b6d4;
-          --f-text: #f1f5f9;
-          --f-muted: #94a3b8;
-          --f-dim: #475569;
-          --f-pill: 9999px;
-          --f-ease: 0.25s cubic-bezier(0.4,0,0.2,1);
-          --font-body: 'DM Sans', ui-sans-serif, sans-serif;
-        }
-
-        /* ── Footer shell ── */
+      <InlineStyles css={`
         .f-footer {
+          --f-bg: var(--p-bg-deep);
+          --f-surface: var(--p-surface);
+          --f-border: var(--p-border);
+          --f-accent: var(--p-accent);
+          --f-accent2: var(--p-accent-2);
+          --f-text: var(--p-text);
+          --f-muted: var(--p-muted);
+          --f-dim: var(--p-dim);
+          --f-pill: var(--p-pill);
+          --f-ease: var(--p-ease);
           position: relative;
           background: var(--f-bg);
           border-top: 1px solid var(--f-border);
           font-family: var(--font-body);
           overflow: hidden;
+          transition: background-color 0.35s ease, color 0.35s ease;
         }
 
-        /* Noise grain */
         .f-footer::before {
           content: '';
           position: absolute;
           inset: 0;
-          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
           background-size: 180px;
+          opacity: var(--p-noise-opacity);
           pointer-events: none;
           z-index: 0;
         }
 
-        /* Orb */
         .f-orb {
           position: absolute;
           border-radius: 50%;
@@ -52,7 +46,7 @@ export function FooterSimple() {
           pointer-events: none;
           z-index: 0;
           width: 500px; height: 300px;
-          background: radial-gradient(circle, rgba(59,130,246,0.055) 0%, transparent 70%);
+          background: radial-gradient(circle, var(--p-orb-1) 0%, transparent 70%);
           bottom: -80px; left: 50%;
           transform: translateX(-50%);
         }
@@ -99,7 +93,7 @@ export function FooterSimple() {
           font-size: 1.35rem;
           font-weight: 700;
           letter-spacing: -0.02em;
-          background: linear-gradient(135deg, #f1f5f9 0%, #94a3b8 55%, #3b82f6 100%);
+          background: var(--p-heading-grad);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
@@ -252,9 +246,9 @@ export function FooterSimple() {
           gap: 0.45rem;
           font-size: 0.75rem;
           font-weight: 500;
-          color: #4ade80;
-          background: rgba(74,222,128,0.07);
-          border: 1px solid rgba(74,222,128,0.18);
+          color: var(--p-green);
+          background: color-mix(in srgb, var(--p-green) 10%, transparent);
+          border: 1px solid color-mix(in srgb, var(--p-green) 22%, transparent);
           padding: 0.3rem 0.8rem;
           border-radius: var(--f-pill);
         }
@@ -262,8 +256,8 @@ export function FooterSimple() {
         .f-status-dot {
           width: 6px; height: 6px;
           border-radius: 50%;
-          background: #4ade80;
-          box-shadow: 0 0 8px #4ade80;
+          background: var(--p-green);
+          box-shadow: 0 0 8px var(--p-green);
           animation: fPulse 2s ease-in-out infinite;
           flex-shrink: 0;
         }
@@ -294,7 +288,7 @@ export function FooterSimple() {
           transform: translateY(-3px);
           box-shadow: 0 6px 18px rgba(59,130,246,0.22);
         }
-      `}</style>
+      `} />
 
       <footer className="f-footer">
         <div className="f-top-line" />
@@ -321,7 +315,7 @@ export function FooterSimple() {
                   <Github size={16} />
                 </a>
                 <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/allan-baliddawa-828771286/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="f-social-btn"
@@ -388,6 +382,10 @@ export function FooterSimple() {
                 <li className="f-contact-item">
                   <Phone size={14} className="f-contact-icon" />
                   <span className="f-contact-text">+256 700966715</span>
+                </li>
+                <li className="f-contact-item">
+                  <Phone size={14} className="f-contact-icon" />
+                  <span className="f-contact-text">0785639406 · +256 785639406</span>
                 </li>
                 <li className="f-contact-item">
                   <MapPin size={14} className="f-contact-icon" />

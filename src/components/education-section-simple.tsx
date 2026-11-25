@@ -1,6 +1,7 @@
 'use client';
 
 import { GraduationCap, Calendar, MapPin } from 'lucide-react';
+import { InlineStyles } from '@/components/inline-styles';
 
 const education = [
   {
@@ -50,40 +51,35 @@ const education = [
 export function EducationSectionSimple() {
   return (
     <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
-
-        :root {
-          --e-bg: #080c14;
-          --e-surface: rgba(255,255,255,0.032);
-          --e-border: rgba(255,255,255,0.07);
-          --e-border-hover: rgba(96,165,250,0.28);
-          --e-accent: #3b82f6;
-          --e-accent2: #06b6d4;
-          --e-text: #f1f5f9;
-          --e-muted: #94a3b8;
-          --e-dim: #64748b;
-          --e-pill: 9999px;
-          --e-radius: 1.25rem;
-          --e-ease: 0.28s cubic-bezier(0.4,0,0.2,1);
-          --font-body: 'DM Sans', ui-sans-serif, sans-serif;
-        }
-
-        /* ── Section shell ── */
+      <InlineStyles css={`
         .e-section {
+          --e-bg: var(--p-bg);
+          --e-surface: var(--p-surface);
+          --e-border: var(--p-border);
+          --e-border-hover: var(--p-border-hover);
+          --e-accent: var(--p-accent);
+          --e-accent2: var(--p-accent-2);
+          --e-text: var(--p-text);
+          --e-muted: var(--p-muted);
+          --e-dim: var(--p-dim);
+          --e-pill: var(--p-pill);
+          --e-radius: var(--p-radius);
+          --e-ease: var(--p-ease);
           position: relative;
           background: var(--e-bg);
           padding: clamp(5rem, 10vw, 8rem) 1.5rem;
           overflow: hidden;
           font-family: var(--font-body);
+          transition: background-color 0.35s ease, color 0.35s ease;
         }
 
         .e-section::before {
           content: '';
           position: absolute;
           inset: 0;
-          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
           background-size: 180px;
+          opacity: var(--p-noise-opacity);
           pointer-events: none;
           z-index: 0;
         }
@@ -92,8 +88,8 @@ export function EducationSectionSimple() {
           position: absolute;
           inset: 0;
           background-image:
-            linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+            linear-gradient(var(--p-grid-line) 1px, transparent 1px),
+            linear-gradient(90deg, var(--p-grid-line) 1px, transparent 1px);
           background-size: 72px 72px;
           mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, black 10%, transparent 80%);
           pointer-events: none;
@@ -110,14 +106,14 @@ export function EducationSectionSimple() {
 
         .e-orb-1 {
           width: 420px; height: 420px;
-          background: radial-gradient(circle, rgba(59,130,246,0.07) 0%, transparent 70%);
+          background: radial-gradient(circle, var(--p-orb-1) 0%, transparent 70%);
           top: 5%; right: -8%;
           animation: eOrbDrift 20s ease-in-out infinite alternate;
         }
 
         .e-orb-2 {
           width: 300px; height: 300px;
-          background: radial-gradient(circle, rgba(6,182,212,0.055) 0%, transparent 70%);
+          background: radial-gradient(circle, var(--p-orb-2) 0%, transparent 70%);
           bottom: 10%; left: -5%;
           animation: eOrbDrift 15s ease-in-out infinite alternate-reverse;
         }
@@ -177,7 +173,7 @@ export function EducationSectionSimple() {
           font-weight: 700;
           letter-spacing: -0.03em;
           line-height: 1.1;
-          background: linear-gradient(135deg, #f1f5f9 0%, #94a3b8 55%, #3b82f6 100%);
+          background: var(--p-heading-grad);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
@@ -296,7 +292,7 @@ export function EducationSectionSimple() {
 
         .e-card:hover {
           border-color: var(--e-border-hover);
-          background: rgba(255,255,255,0.05);
+          background: var(--p-surface-strong);
           box-shadow: 0 16px 48px rgba(0,0,0,0.38), 0 0 0 1px rgba(59,130,246,0.1);
           transform: translateY(-3px);
         }
@@ -410,7 +406,7 @@ export function EducationSectionSimple() {
           flex-shrink: 0;
           margin-top: 0.38rem;
         }
-      `}</style>
+      `} />
 
       <section id="education" className="e-section">
         <div className="e-grid-bg" />
