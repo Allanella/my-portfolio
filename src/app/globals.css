@@ -3,46 +3,9 @@
 @tailwind utilities;
 
 /* ═══════════════════════════════════════════
-   Theme tokens — light & dark
+   Theme tokens — dark is default
 ═══════════════════════════════════════════ */
 :root,
-.light {
-  --p-bg: #f4f7fb;
-  --p-bg-elevated: #ffffff;
-  --p-bg-deep: #e8eef6;
-  --p-surface: rgba(15, 23, 42, 0.035);
-  --p-surface-strong: rgba(15, 23, 42, 0.055);
-  --p-border: rgba(15, 23, 42, 0.1);
-  --p-border-hover: rgba(37, 99, 235, 0.35);
-  --p-accent: #2563eb;
-  --p-accent-bright: #3b82f6;
-  --p-accent-2: #0891b2;
-  --p-text: #0f172a;
-  --p-muted: #475569;
-  --p-dim: #64748b;
-  --p-green: #16a34a;
-  --p-green-soft: #22c55e;
-  --p-heading-grad: linear-gradient(135deg, #0f172a 0%, #334155 50%, #2563eb 100%);
-  --p-name-grad: linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #2563eb 100%);
-  --p-shadow: 0 16px 48px rgba(15, 23, 42, 0.1);
-  --p-shadow-hover: 0 22px 56px rgba(37, 99, 235, 0.14);
-  --p-nav-bg: rgba(244, 247, 251, 0.78);
-  --p-nav-bg-scrolled: rgba(255, 255, 255, 0.92);
-  --p-chip-bg: rgba(255, 255, 255, 0.92);
-  --p-grid-line: rgba(15, 23, 42, 0.05);
-  --p-noise-opacity: 0.025;
-  --p-orb-1: rgba(37, 99, 235, 0.12);
-  --p-orb-2: rgba(8, 145, 178, 0.1);
-  --p-orb-3: rgba(14, 165, 233, 0.08);
-  --p-media-overlay: linear-gradient(to top, rgba(244, 247, 251, 0.85) 0%, transparent 55%);
-  --p-select-bg: #ffffff;
-  --p-radius: 1.25rem;
-  --p-pill: 9999px;
-  --p-ease: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-  --font-body: var(--font-dm-sans), 'DM Sans', ui-sans-serif, sans-serif;
-  color-scheme: light;
-}
-
 .dark {
   --p-bg: #080c14;
   --p-bg-elevated: #0c1220;
@@ -73,7 +36,44 @@
   --p-orb-3: rgba(14, 165, 233, 0.07);
   --p-media-overlay: linear-gradient(to top, rgba(8, 12, 20, 0.75) 0%, transparent 55%);
   --p-select-bg: #0f172a;
+  --p-radius: 1.25rem;
+  --p-pill: 9999px;
+  --p-ease: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-body: var(--font-dm-sans), 'DM Sans', ui-sans-serif, sans-serif;
   color-scheme: dark;
+}
+
+.light {
+  --p-bg: #f4f7fb;
+  --p-bg-elevated: #ffffff;
+  --p-bg-deep: #e8eef6;
+  --p-surface: rgba(15, 23, 42, 0.035);
+  --p-surface-strong: rgba(15, 23, 42, 0.055);
+  --p-border: rgba(15, 23, 42, 0.1);
+  --p-border-hover: rgba(37, 99, 235, 0.35);
+  --p-accent: #2563eb;
+  --p-accent-bright: #3b82f6;
+  --p-accent-2: #0891b2;
+  --p-text: #0f172a;
+  --p-muted: #475569;
+  --p-dim: #64748b;
+  --p-green: #16a34a;
+  --p-green-soft: #22c55e;
+  --p-heading-grad: linear-gradient(135deg, #0f172a 0%, #334155 50%, #2563eb 100%);
+  --p-name-grad: linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #2563eb 100%);
+  --p-shadow: 0 16px 48px rgba(15, 23, 42, 0.1);
+  --p-shadow-hover: 0 22px 56px rgba(37, 99, 235, 0.14);
+  --p-nav-bg: rgba(244, 247, 251, 0.78);
+  --p-nav-bg-scrolled: rgba(255, 255, 255, 0.92);
+  --p-chip-bg: rgba(255, 255, 255, 0.92);
+  --p-grid-line: rgba(15, 23, 42, 0.05);
+  --p-noise-opacity: 0.025;
+  --p-orb-1: rgba(37, 99, 235, 0.12);
+  --p-orb-2: rgba(8, 145, 178, 0.1);
+  --p-orb-3: rgba(14, 165, 233, 0.08);
+  --p-media-overlay: linear-gradient(to top, rgba(244, 247, 251, 0.85) 0%, transparent 55%);
+  --p-select-bg: #ffffff;
+  color-scheme: light;
 }
 
 * {

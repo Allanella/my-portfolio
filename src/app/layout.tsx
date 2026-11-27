@@ -39,12 +39,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;var m=t==='dark'||(t!=='light'&&d)?'dark':'light';document.documentElement.classList.add(m);}catch(e){document.documentElement.classList.add('dark')}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('theme');document.documentElement.classList.add(t==='light'?'light':'dark');}catch(e){document.documentElement.classList.add('dark')}})();`,
           }}
         />
       </head>
       <body suppressHydrationWarning className={dmSans.className}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange={false}>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange={false}>
           <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
             <main style={{ flex: '1 1 0%' }}>{children}</main>
           </div>
