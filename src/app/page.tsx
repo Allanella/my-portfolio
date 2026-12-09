@@ -3,6 +3,7 @@ import { NavigationSimple } from '@/components/navigation-simple';
 import { StatsSectionSimple } from '@/components/stats-section-simple';
 import { ProjectsSectionSimple } from '@/components/projects-section-simple';
 import { ServicesSectionSimple } from '@/components/services-section-simple';
+import { ProcessSection } from '@/components/process-section';
 import { EducationSectionSimple } from '@/components/education-section-simple';
 import { TestimonialsSectionSimple } from '@/components/testimonials-section-simple';
 import { FooterSimple } from '@/components/footer-simple';
@@ -127,6 +128,7 @@ export default function Home() {
       </section>
 
       <ServicesSectionSimple />
+      <ProcessSection />
       <ProjectsSectionSimple />
       <EducationSectionSimple />
       <TestimonialsSectionSimple />

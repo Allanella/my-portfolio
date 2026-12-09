@@ -131,8 +131,9 @@ export function ContactForm() {
         .cf-btn:disabled { opacity: 0.7; cursor: wait; }
         .cf-btn:active:not(:disabled) { transform: scale(0.98); }
         .cf-btn-email {
-          background: linear-gradient(135deg, var(--p-accent), #1d4ed8);
-          color: #fff;
+          background: var(--p-accent);
+          color: var(--p-accent-ink);
+          border-radius: var(--p-cta-radius);
         }
         .cf-btn-email:hover:not(:disabled) {
           transform: translateY(-2px);

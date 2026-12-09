@@ -112,10 +112,13 @@ const styles = `
   .hx-hello { font-size: 1rem; color: var(--p-muted); margin-bottom: 0.4rem; font-weight: 500; }
 
   .hx-name {
-    font-size: clamp(2.6rem, 7vw, 4.6rem); font-weight: 700; line-height: 1.04;
-    letter-spacing: -0.035em; margin: 0 0 0.9rem;
-    background: var(--p-name-grad);
-    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6.2vw, 4.5rem); font-weight: 800; line-height: 1.02;
+    letter-spacing: -0.02em; text-transform: uppercase; margin: 0 0 1rem;
+    color: var(--p-text);
+  }
+  .hx-name-accent {
+    color: var(--p-green);
   }
 
   .hx-role-line {
@@ -162,20 +165,25 @@ const styles = `
   .hx-btn svg { transition: transform var(--p-ease); }
   .hx-btn:hover svg.hx-arrow { transform: translateX(4px); }
 
-  .hx-btn-primary { background: linear-gradient(135deg, var(--p-accent), #1d4ed8); color: #fff; }
+  .hx-btn-primary {
+    background: var(--p-accent);
+    color: var(--p-accent-ink);
+    border-radius: var(--p-cta-radius);
+  }
   .hx-btn-primary::after {
     content: ''; position: absolute; inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.18), transparent 60%);
+    background: linear-gradient(135deg, rgba(255,255,255,0.22), transparent 60%);
     opacity: 0; transition: opacity var(--p-ease);
   }
   .hx-btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 30px color-mix(in srgb, var(--p-accent) 42%, transparent);
+    box-shadow: 0 10px 30px color-mix(in srgb, var(--p-accent) 36%, transparent);
   }
   .hx-btn-primary:hover::after { opacity: 1; }
 
   .hx-btn-outline {
     background: var(--p-surface); color: var(--p-text); border-color: var(--p-border);
+    border-radius: var(--p-cta-radius);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   }
   .hx-btn-outline:hover {
@@ -202,10 +210,74 @@ const styles = `
   }
   .hx-social:focus-visible { outline: 2px solid var(--p-accent-bright); outline-offset: 2px; }
 
-  .hx-stats { display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; }
+  .hx-stats { display: flex; gap: 0; flex-wrap: wrap; justify-content: center; }
   @media (min-width: 1024px) { .hx-stats { justify-content: flex-start; } }
-  .hx-stat-value { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; color: var(--p-text); line-height: 1; }
-  .hx-stat-label { font-size: 0.72rem; color: var(--p-dim); margin-top: 0.35rem; }
+  .hx-stat {
+    padding: 0 1.4rem;
+    border-right: 1px solid var(--p-border);
+  }
+  .hx-stat:first-child { padding-left: 0; }
+  .hx-stat:last-child { border-right: none; padding-right: 0; }
+  .hx-stat-value {
+    font-family: var(--font-display);
+    font-size: 1.85rem; font-weight: 700; letter-spacing: -0.02em;
+    color: var(--p-accent); line-height: 1;
+  }
+  .hx-stat-label { font-size: 0.74rem; color: var(--p-muted); margin-top: 0.35rem; }
+
+  /* Rotating circular "Let's Chat" badge (Colourchrome-inspired) */
+  .hx-chat-badge {
+    position: absolute;
+    bottom: -24px;
+    right: -24px;
+    z-index: 4;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: var(--p-bg-elevated);
+    border: 1px solid color-mix(in srgb, var(--p-accent) 40%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--p-accent);
+    box-shadow: var(--p-shadow);
+    transition: transform var(--p-ease), border-color var(--p-ease);
+  }
+  .hx-chat-badge:hover {
+    transform: scale(1.07);
+    border-color: var(--p-accent);
+  }
+  .hx-chat-ring {
+    position: absolute;
+    inset: 4px;
+    animation: hxSpin 14s linear infinite;
+  }
+  .hx-chat-ring text {
+    fill: var(--p-accent);
+    font-family: var(--font-display);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .hx-chat-center {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--p-accent);
+    color: var(--p-accent-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  @keyframes hxSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  @media (max-width: 480px) {
+    .hx-chat-badge { width: 82px; height: 82px; bottom: -16px; right: -10px; }
+  }
 
   .hx-image-col {
     flex-shrink: 0; order: 1; display: flex; justify-content: center; position: relative;
@@ -280,7 +352,9 @@ export function HeroSectionSimple() {
             </span>
 
             <p className="hx-hello">Hi, I&apos;m</p>
-            <h1 className="hx-name">Baliddawa Allan</h1>
+            <h1 className="hx-name">
+              Baliddawa <span className="hx-name-accent">Allan</span>
+            </h1>
 
             <div className="hx-role-line" aria-live="polite">
               <span key={roleIndex} className="hx-role">
@@ -310,7 +384,7 @@ export function HeroSectionSimple() {
             <div className="hx-foot">
               <div className="hx-stats">
                 {stats.map((s) => (
-                  <div key={s.label}>
+                  <div key={s.label} className="hx-stat">
                     <div className="hx-stat-value">{s.value}</div>
                     <div className="hx-stat-label">{s.label}</div>
                   </div>
@@ -352,6 +426,24 @@ export function HeroSectionSimple() {
               <div className="hx-chip hx-chip-2">
                 <span className="hx-chip-icon">⚛️</span> React · Next.js
               </div>
+              <a href="#contact" className="hx-chat-badge" aria-label="Let's Chat">
+                <svg className="hx-chat-ring" viewBox="0 0 100 100" aria-hidden="true">
+                  <defs>
+                    <path
+                      id="hxChatCircle"
+                      d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
+                    />
+                  </defs>
+                  <text>
+                    <textPath href="#hxChatCircle">
+                      LET&apos;S CHAT • LET&apos;S CHAT • LET&apos;S CHAT •
+                    </textPath>
+                  </text>
+                </svg>
+                <span className="hx-chat-center">
+                  <ArrowRight size={16} />
+                </span>
+              </a>
             </div>
           </div>
         </div>

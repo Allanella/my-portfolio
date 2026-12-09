@@ -56,7 +56,7 @@ export function NavigationSimple() {
     <nav className={`nav ${scrolled ? 'scrolled' : ''}`}>
       <div className="nav-content">
         <a href="#about" className="nav-brand" onClick={(e) => handleNavClick(e, 'about')}>
-          Baliddawa Allan
+          Baliddawa <span className="nav-brand-accent">Allan</span>
         </a>
 
         <div className="nav-links nav-links-desktop">
@@ -83,6 +83,10 @@ export function NavigationSimple() {
               </>
             )}
           </button>
+
+          <a href="#contact" className="nav-cta" onClick={(e) => handleNavClick(e, 'contact')}>
+            Get Started
+          </a>
         </div>
 
         <button
